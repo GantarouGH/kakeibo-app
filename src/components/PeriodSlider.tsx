@@ -112,7 +112,7 @@ export function PeriodSlider({ periods, sums, range: [a, b], kind, onChange }: P
       <div className="ps-labels">
         {periods.map((p, i) => (
           <span key={p.start} className={i >= a && i <= b ? 'in' : ''} style={{ left: `${pos(i)}%` }}>
-            {(i % step === 0 || i === n - 1) ? periodLabel(p) : ''}
+            {((i % step === 0 && n - 1 - i >= step) || i === n - 1) ? periodLabel(p) : ''}
           </span>
         ))}
       </div>

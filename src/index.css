@@ -206,7 +206,7 @@ table.heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-s
 
 /* header controls: [表示単位] [期間選択] [ツール] を1行に揃える */
 .controls { flex-wrap: nowrap; gap: 10px; }
-.c-modes, .c-picker, .c-tools { display: flex; gap: 6px; align-items: center; }
+.c-scope, .c-modes, .c-picker, .c-tools { display: flex; gap: 6px; align-items: center; }
 .c-picker { min-width: 0; }
 .c-picker .field { height: 34px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
 .c-tools { padding-left: 10px; border-left: 1px solid var(--grid); }
@@ -282,7 +282,8 @@ table.heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-s
   .controls { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
   .c-modes { grid-column: 1; grid-row: 1; }
   .c-tools { grid-column: 2; grid-row: 1; justify-self: end; border-left: 0; padding-left: 0; margin-left: 0; }
-  .c-picker { grid-column: 1 / -1; grid-row: 2; }
+  .c-picker { grid-column: 2; grid-row: 2; }
+  .c-scope { grid-column: 1; grid-row: 2; }
   .c-picker select { min-width: 0; font-size: 14px; padding-left: 10px; padding-right: 8px; }
   .range-pick select { flex: 1; min-width: 0; }
   .fv-grid { grid-template-columns: 1fr 1fr; }
@@ -341,3 +342,7 @@ table.heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-s
   .slider-card { padding: 10px 12px 4px; margin-bottom: 10px; }
   .ps-track { height: 46px; }
 }
+
+/* ---------- scope (全体/家計/事業) ---------- */
+.seg.scope.home button.on { background: var(--income); }
+.seg.scope.biz button.on { background: var(--warn); }

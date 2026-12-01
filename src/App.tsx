@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { type Scope, inScope, loadScope, saveScope } from './lib/scope'
 import { SOURCE, useDataset } from './hooks/useDataset'
 import * as dbx from './lib/dropbox'
 import { DropboxSetup } from './components/DropboxSetup'
@@ -49,6 +50,8 @@ export default function App() {
   const [kind, setKind] = useState<Kind>(null)
   const [query, setQuery] = useState('')
   const [overrides, setOverrides] = useState<FixedRules>(loadOverrides)
+  const [scope, setScopeState] = useState<Scope>(loadScope)
+  const setScope = (v: Scope) => { setScopeState(v); saveScope(v); setSelectedCat(null); setKind(null) }
 
   const setView = (v: View) => {
     setViewState(v); setSelectedCat(null); setKind(null)
@@ -65,13 +68,15 @@ export default function App() {
 
   const byPeriod = useMemo(() => {
     const m = new Map<string, Txn[]>()
+    const keep = inScope(scope)
     for (const r of data?.rows ?? []) {
+      if (!keep(r)) continue
       const l = m.get(r.period) ?? []
       l.push(r)
       m.set(r.period, l)
     }
     return m
-  }, [data])
+  }, [data, scope])
   const rowsOf = (i: number) => byPeriod.get(periods[i]?.start) ?? []
 
   // カテゴリ色は全期間の支出額順で固定
@@ -171,6 +176,7 @@ export default function App() {
       <Header
         periods={periods} view={view} range={[a, b]} onView={setView}
         theme={pref} onTheme={setPref} onReload={reload}
+        scope={scope} onScope={setScope}
         onSettings={SOURCE === 'dropbox' ? () => setShowSettings(true) : undefined}
         live={SOURCE === 'local' && !!import.meta.hot}
         loading={status.kind === 'loading'}

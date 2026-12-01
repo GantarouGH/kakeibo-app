@@ -1,5 +1,6 @@
 import type { Period } from '../types'
 import type { ThemePref } from '../hooks/useTheme'
+import type { Scope } from '../lib/scope'
 import { setPrivacy, usePrivacy } from '../hooks/usePrivacy'
 import { days, periodLabel, periodRange } from '../lib/finance'
 import { type View, periodYear, spanDays, yearsOf } from '../lib/range'
@@ -13,6 +14,8 @@ interface Props {
   onTheme: (t: ThemePref) => void
   onReload: () => void
   onSettings?: () => void
+  scope: Scope
+  onScope: (s: Scope) => void
   live: boolean
   loading: boolean
 }
@@ -21,6 +24,12 @@ const MODES = [
   { k: 'month', label: '月' },
   { k: 'year', label: '年' },
   { k: 'range', label: '期間' },
+] as const
+
+const SCOPES = [
+  { k: 'all', label: '全体', title: 'すべての明細' },
+  { k: 'home', label: '家計', title: '事業経費・事業投資を除く' },
+  { k: 'biz', label: '事業', title: '事業経費・事業投資のみ' },
 ] as const
 
 const svgProps = {
@@ -64,7 +73,7 @@ const THEMES = [
   { k: 'dark', label: <MoonIcon />, title: 'ダーク' },
 ] as const
 
-export function Header({ periods, view, range: [a, b], onView, theme, onTheme, onReload, onSettings, live, loading }: Props) {
+export function Header({ periods, view, range: [a, b], onView, theme, onTheme, onReload, onSettings, scope, onScope, live, loading }: Props) {
   const last = periods.length - 1
   const hidden = usePrivacy()
   const years = yearsOf(periods)
@@ -95,6 +104,13 @@ export function Header({ periods, view, range: [a, b], onView, theme, onTheme, o
       </div>
 
       <div className="controls">
+        <div className="c-scope">
+          <div className={`seg scope ${scope}`} role="radiogroup" aria-label="対象">
+            {SCOPES.map(t => (
+              <button key={t.k} className={scope === t.k ? 'on' : ''} onClick={() => onScope(t.k)} title={t.title} aria-pressed={scope === t.k}>{t.label}</button>
+            ))}
+          </div>
+        </div>
         <div className="c-modes">
           <div className="seg" role="tablist" aria-label="表示単位">
             {MODES.map(m => (
